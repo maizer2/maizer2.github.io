@@ -1,0 +1,74 @@
+/*
+ * 홈 글 목록의 "한 번에 볼 글 수" 선택기 (_includes/views/pagination.html)
+ */
+
+.pagination {
+  .page-size {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: $spacing-unit;
+    color: $grey-color;
+    font-size: 13px;
+
+    // display: flex가 hidden 속성을 덮어쓰지 않게 한다 (스크립트가 켜질 때까지 숨김)
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .page-size-options {
+    display: inline-flex;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+    overflow: hidden;
+
+    button {
+      min-width: 38px;
+      padding: 3px 10px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: color 0.15s, background-color 0.15s;
+
+      & + button {
+        border-left: 1px solid #e3e3e3;
+      }
+
+      &:hover {
+        color: $brand-color;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $brand-color;
+        outline-offset: -2px;
+      }
+
+      &[aria-pressed="true"] {
+        background-color: $brand-color;
+        color: #fff;
+      }
+    }
+  }
+
+  // 이웃 페이지를 가져오는 동안 목록을 살짝 흐리게
+  .post-list {
+    transition: opacity 0.15s;
+  }
+
+  &.is-loading .post-list {
+    opacity: 0.6;
+  }
+}
+
+html[data-theme="dark"] .pagination .page-size-options {
+  border-color: #545454;
+
+  button + button {
+    border-left-color: #545454;
+  }
+}

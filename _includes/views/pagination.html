@@ -4,8 +4,33 @@
   {%- assign paginator = site -%}
 {%- endif -%}
 
+{%- comment -%}
+  paged: jekyll-paginate가 실제로 여러 페이지로 나눈 경우에만 참.
+  이때만 "한 번에 볼 글 수" 선택기를 그린다(선택지는 기본 개수의 1·2·4배 → 5·10·20).
+{%- endcomment -%}
+{%- assign paged = false -%}
+{%- if paginator.total_pages and paginator.total_pages > 1 -%}
+  {%- assign paged = true -%}
+{%- endif -%}
+
 {%- if paginator.posts.size > 0 -%}
-<div class="pagination">
+<div class="pagination"
+  {%- if paged %} data-page="{{ paginator.page }}" data-total-pages="{{ paginator.total_pages }}" data-per-page="{{ paginator.per_page }}" data-first-url="{{ '/' | relative_url }}" data-page-url="{{ site.paginate_path | default: '/page:num/' | relative_url }}"{% endif -%}
+>
+  {%- if paged -%}
+  <!-- Posts-per-page picker (shown by the script below; without JS the list simply stays at the default size) -->
+  <div class="page-size" hidden>
+    <span class="page-size-label" id="page-size-label">Posts per page</span>
+    <div class="page-size-options" role="group" aria-labelledby="page-size-label">
+      {%- assign multipliers = "1,2,4" | split: "," -%}
+      {%- for m in multipliers -%}
+        {%- assign size = paginator.per_page | times: m -%}
+        <button type="button" data-size="{{ size }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ size }}</button>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- endif -%}
+
   <!-- Post list links -->
   <ul class="post-list">
     {%- for post in paginator.posts -%}
@@ -48,4 +73,136 @@
     {%- include views/paginator.html -%}
   {%- endif -%}
 </div>
+
+{%- if paged -%}
+<script>
+// 한 번에 볼 글 수(5·10·20) 선택.
+// 사이트는 기본 개수(5개)짜리 정적 페이지로만 빌드되므로, 더 크게 볼 때는
+// 이웃한 정적 페이지를 가져와 이어 붙이고 Prev/Next가 그만큼씩 건너뛰게 한다.
+(function () {
+  var root = document.querySelector('.pagination[data-total-pages]');
+  if (!root || !window.fetch || !window.DOMParser) return;
+
+  var list = root.querySelector('.post-list');
+  var nav = root.querySelector('.paginator');
+  var picker = root.querySelector('.page-size');
+  if (!list || !nav || !picker) return;
+
+  var BASE = +root.getAttribute('data-per-page');      // 정적 페이지 하나의 글 수
+  var CURRENT = +root.getAttribute('data-page');       // 지금 열린 정적 페이지 번호
+  var TOTAL = +root.getAttribute('data-total-pages');  // 정적 페이지 총수
+  var STORE_KEY = 'home-posts-per-page';
+
+  var buttons = Array.prototype.slice.call(picker.querySelectorAll('button[data-size]'));
+  var sizes = buttons.map(function (b) { return +b.getAttribute('data-size'); });
+
+  // 정적 페이지 번호 → 그 페이지의 <li> 목록. 지금 페이지는 이미 문서에 있다.
+  var cache = {};
+  cache[CURRENT] = Array.prototype.slice.call(list.children);
+  var latest = 0;
+
+  function pageUrl(n) {
+    return n <= 1 ? root.getAttribute('data-first-url')
+                  : root.getAttribute('data-page-url').replace(':num', n);
+  }
+
+  function loadPage(n) {
+    if (cache[n]) return Promise.resolve(cache[n]);
+    return fetch(pageUrl(n))
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var items = doc.querySelectorAll('.pagination .post-list > li');
+        cache[n] = Array.prototype.map.call(items, function (li) {
+          return document.importNode(li, true);
+        });
+        return cache[n];
+      });
+  }
+
+  function setLink(holder, label, url) {
+    var el = document.createElement(url ? 'a' : 'span');
+    if (url) el.href = url;
+    el.textContent = label;
+    holder.textContent = '';
+    holder.appendChild(el);
+  }
+
+  // step = 한 화면에 묶는 정적 페이지 수, first = 그 묶음의 첫 정적 페이지
+  function drawNav(first, step) {
+    setLink(nav.querySelector('.previous'), 'Prev', first > 1 ? pageUrl(first - step) : null);
+    setLink(nav.querySelector('.next'), 'Next', first + step <= TOTAL ? pageUrl(first + step) : null);
+    nav.querySelector('.indicator').textContent =
+      ' ' + ((first - 1) / step + 1) + '/' + Math.ceil(TOTAL / step);
+  }
+
+  function markActive(size) {
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', +b.getAttribute('data-size') === size ? 'true' : 'false');
+    });
+  }
+
+  function show(size) {
+    var step = size / BASE;
+    // 지금 페이지가 속한 묶음을 보여 준다 (예: 10개 보기에서 3쪽 → 3~4쪽 묶음)
+    var first = Math.floor((CURRENT - 1) / step) * step + 1;
+    var last = Math.min(first + step - 1, TOTAL);
+    var ticket = ++latest;
+
+    var jobs = [];
+    for (var n = first; n <= last; n++) jobs.push(loadPage(n));
+
+    root.classList.add('is-loading');
+    return Promise.all(jobs).then(function (pages) {
+      if (ticket !== latest) return; // 그 사이 다른 크기를 골랐다
+      var frag = document.createDocumentFragment();
+      pages.forEach(function (items) {
+        items.forEach(function (li) { frag.appendChild(li); });
+      });
+      list.textContent = '';
+      list.appendChild(frag);
+      markActive(size);
+      drawNav(first, step);
+      root.classList.remove('is-loading');
+    });
+  }
+
+  function remember(size) {
+    try { localStorage.setItem(STORE_KEY, String(size)); } catch (e) { /* 저장 불가 환경은 무시 */ }
+  }
+
+  function recall() {
+    try {
+      var saved = +localStorage.getItem(STORE_KEY);
+      return sizes.indexOf(saved) >= 0 ? saved : BASE;
+    } catch (e) {
+      return BASE;
+    }
+  }
+
+  function choose(size) {
+    return show(size).catch(function (err) {
+      // 이웃 페이지를 못 가져오면 기본 개수로 되돌린다 (지금 페이지는 항상 캐시에 있다)
+      console.warn('posts-per-page: falling back to ' + BASE, err);
+      return show(BASE);
+    });
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var size = +b.getAttribute('data-size');
+      remember(size);
+      choose(size);
+    });
+  });
+
+  picker.hidden = false;
+  var initial = recall();
+  if (initial !== BASE) choose(initial);
+})();
+</script>
+{%- endif -%}
 {%- endif -%}
