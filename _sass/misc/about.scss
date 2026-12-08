@@ -1,0 +1,148 @@
+/*
+ * About page (_layouts/about.html)
+ *
+ * 본문은 GitHub 프로필 README를 가져와 그리므로, 여기서는 그 마크업을
+ * 읽기 좋은 폭의 가운데 컬럼 + 날짜가 한 열로 맞는 타임라인으로 정돈한다.
+ */
+
+$about-rule-color: #ebebeb;
+$about-date-width: 10.5em;
+
+.post .post-content .about-page {
+  max-width: 760px;
+  margin: 40px auto 0;
+
+  // ---- 프로필 이미지 / GitHub 잔디 ----
+  .about-profile-media {
+    margin-bottom: 36px;
+
+    p {
+      margin-bottom: 16px;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+  }
+
+  // ---- README 본문 ----
+  .about-readme {
+    // 섹션 구분은 제목 밑줄이 맡으므로 README의 `---`는 숨긴다
+    hr {
+      display: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      margin: 44px 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid $about-rule-color;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+
+      // 빈 줄로 띄운(loose) 목록은 <li><p>…</p></li>로 렌더링되는데,
+      // 기본 문단 여백이 제목과 하위 항목 사이를 벌려 놓으므로 없앤다
+      > p {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // ---- 타임라인: 왼쪽 날짜 열 + 오른쪽 내용 ----
+  // (.about-readme를 앞에 붙여 위의 일반 목록 규칙보다 우선하게 한다)
+  .about-readme .about-timeline {
+    margin-left: 0;
+    list-style: none;
+
+    > .about-item {
+      display: grid;
+      grid-template-columns: $about-date-width minmax(0, 1fr);
+      column-gap: 20px;
+      margin-bottom: 0;
+      padding: 12px 0;
+
+      & + .about-item {
+        border-top: 1px dashed $about-rule-color;
+      }
+    }
+
+    .about-date {
+      color: $grey-color;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      line-height: #{$base-line-height * 14px};
+      white-space: nowrap;
+    }
+
+    .about-item-body {
+      min-width: 0;
+
+      ul, ol {
+        margin-top: 4px;
+        margin-left: 18px;
+        color: #666;
+      }
+
+      li {
+        margin-bottom: 2px;
+      }
+    }
+
+    // 날짜가 없는 항목은 내용 열에 맞춰 둔다
+    > .about-item-undated > .about-item-body {
+      grid-column: 2;
+    }
+  }
+
+  // ---- 논문 목록: 제목 + 발표처 ----
+  .about-readme .about-papers {
+    > li {
+      margin-bottom: 10px;
+    }
+
+    .about-venue {
+      display: block;
+      color: $grey-color;
+      font-size: 13px;
+    }
+  }
+
+  @include media-query($on-palm) {
+    margin-top: 24px;
+
+    // 좁은 화면에서는 날짜를 제목 위 한 줄로 올린다
+    .about-readme .about-timeline > .about-item {
+      display: block;
+
+      .about-date {
+        display: block;
+        margin-bottom: 2px;
+      }
+    }
+  }
+}
+
+html[data-theme="dark"] .post .post-content .about-page {
+  .about-readme :is(h1, h2, h3, h4, h5, h6),
+  .about-timeline > .about-item + .about-item {
+    border-color: #2f2f2f;
+  }
+
+  .about-timeline .about-item-body :is(ul, ol) {
+    color: #9d9d9d;
+  }
+}

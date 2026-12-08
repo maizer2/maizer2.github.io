@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "jobId": "cc37696e-4ff3-4157-9eb8-b6e0f63735eb",
+  "sessionId": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+  "scopeKey": "c0ded6115a471ecee69351eca0e5dd0b0f1aedb8dee8eae0c0094aefaf4cf7f5",
+  "revision": 67,
+  "createdAt": "2026-12-08T00:38:19.652Z",
+  "updatedAt": "2026-12-08T00:38:53.853Z",
+  "producerGraceExpiresAt": "2026-12-08T00:38:49.653Z",
+  "bestEffortDeadlineAt": "2026-12-08T00:39:42.653Z",
+  "producers": {
+    "core": {
+      "state": "sealed",
+      "intentKey": "73a8ed365c82cb1374886c200b5d4654e56a9c18e8d44e817dd3a875a8bb832d",
+      "payloadDigest": "73a8ed365c82cb1374886c200b5d4654e56a9c18e8d44e817dd3a875a8bb832d",
+      "sealedAt": "2026-12-08T00:38:51.031Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-08T00:38:51.031Z",
+      "sealedBy": "recovery"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "aea5812f9f9c7d95be279002d68be2fd4b6922da9e220421522cdbb991f1ffcb",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "ended_at": "2026-12-08T00:38:50.003Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-08T00:38:49.731Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "524deb5e-6787-439a-9539-870cc14b8815",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:50.987Z"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "5d7ed4d032122f18556f6b4dac93a9fd35d5f2ec4fde8e3041c8f31c47dc66f4",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-08T00:38:51.031Z",
+      "lastOutcomeCode": "producer-absent"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "2dc60fb95174a644d0b5e2499508fe8a7123c698f9ed85732ab77c6f6abf9ee3",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "ended_at": "2026-12-08T00:38:50.003Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-08T00:38:51.133Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "fceacd22-a485-40fc-b125-b52742113757",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:51.745Z"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "49ea9882b2bf90e724fa8bc54cc6c0c3c5dab1ab3a204cdd9fe8a3f29dc59df7",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "ended_at": "2026-12-08T00:38:50.003Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-08T00:38:51.842Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "622efa3b-aac6-4c1a-9ddd-2c387208888b",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:52.141Z"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "139bb4642445d1272088bc83d4529ba44da25d5145c9c7ac666f57c1a7b937b3",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-08T00:38:52.180Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "83d77290-945c-494b-8d1d-458ccbc6d6a6",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:52.590Z"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "b374062d81c82efdd31229a6ff59fdda709e947118f04c5ebe3d149af658892c",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "ended_at": "2026-12-08T00:38:50.003Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-08T00:38:52.602Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "16f3b53a-63b5-4de0-a5b1-74799b856cb2",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:52.787Z"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "8212c9eb353718c483ea5dd4932586f453776c001aa06d4443358368ba220f0a",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "ended_at": "2026-12-08T00:38:50.003Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-08T00:38:52.867Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "8514d56b-312a-49d8-83d2-4bca4f27278a",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:53.108Z"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "dd7e4654d7346f116d718ce6153b9ca8e0168e02b3f58c5bd5cd833872773f21",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "ended_at": "2026-12-08T00:38:50.003Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-08T00:38:53.128Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "ed7357d4-d6de-4995-a6a6-18c3f4e1bfcf",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:53.358Z"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "962dbb281a675b94becd3d8908f6832b1091f80a1c78fb77aafda4b1b6ab1203",
+      "payload": {
+        "transcriptPath": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+        "cwd": "/home/maizer/project/maizer2.github.io",
+        "reason": "clear",
+        "input": {
+          "session_id": "fc872bab-5223-4e8f-af7c-c11a1e9404c9",
+          "transcript_path": "/home/maizer/.claude/projects/-home-maizer-project-maizer2-github-io/fc872bab-5223-4e8f-af7c-c11a1e9404c9.jsonl",
+          "cwd": "/home/maizer/project/maizer2.github.io",
+          "scratchpad_dir": "/tmp/claude-1005/s/880107855975/scratchpad",
+          "prompt_id": "b9587b72-edea-4281-8557-6fbc6c4ed03d",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-08T00:38:53.447Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "bfa75bf6-07c8-4cbe-85dc-55b1cb987785",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-08T00:38:59.684Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-08T00:38:53.675Z"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-08T00:38:53.764Z",
+    "ownerNonce": "57b17c2a-c05d-4e37-946d-dc5a89572769"
+  },
+  "completion": {
+    "completedAt": "2026-12-08T00:38:53.764Z",
+    "terminalDigest": "e12adfc7c93583ced25f44c67d3ed3bccc3f99e58e74e4a6a4fac7523ef8aa22",
+    "terminalRevision": 66
+  }
+}

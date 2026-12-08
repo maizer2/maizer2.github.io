@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cat assets/js/collapsible-sections.js | head -120; cat _sass/misc/collapsible.scss; which jekyll bundle ruby chromium chromium-browser google-chrome node npx 2>&1; ls _site 2>/dev/null | h...",
+  "error": "Exit code 2\n// 포스트 본문의 h1~h6 섹션을 접었다 펼칠 수 있게 만든다.\n// - 처음에는 h1, h2 섹션만 접힌 상태(COLLAPSED_MAX_LEVEL), h3~h6은 펼쳐진 상태\n// - 제목을 클릭(또는 Enter/Space)하면 해당 섹션이 펼쳐짐\n// - URL 해시나 목차 링크로 제목에 이동하면 상위 섹션까지 자동으로 펼쳐짐\n(function () {\n  'use strict';\n\n  // 이 레벨 이하(h1~h2)의 제목은 처음에 접어 둔다. 그보다 깊은 제목은 펼친 채로 시작한다.\n  var COLLAPSED_MAX_LEVEL = 2;\n\n  function level(el) {\n    return el && /^H[1-6]$/.test(el.tagName) ? +el.tagName[1] : 0;\n  }\n\n  // 같은 부모 안에서, 제목 뒤에 오는 형제들을 다음 같은/상위 레벨 제목 전까지 묶는다.\n  function wrapSections(cont...",
+  "timestamp": "2026-12-08T00:40:40.207Z",
+  "retry_count": 1
+}

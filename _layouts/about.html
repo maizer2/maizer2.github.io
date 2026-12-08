@@ -7,6 +7,8 @@ hidden:
   - related_posts
 ---
 
+<div class="about-page">
+
 <div class="about-profile-media">
   <p><img src="https://raw.githubusercontent.com/maizer2/gitblog_img/main/1639926707659.jpg" alt="profile"></p>
   <p><img src="http://ghchart.rshah.org/8a2be2/maizer2" alt="maizer2's Github chart"></p>
@@ -14,8 +16,10 @@ hidden:
 
 {{ content }}
 
-<div id="about-readme" data-readme-src="https://raw.githubusercontent.com/maizer2/maizer2/main/README.md">
+<div id="about-readme" class="about-readme" data-readme-src="https://raw.githubusercontent.com/maizer2/maizer2/main/README.md">
   <p><em>Loading profile from GitHub…</em></p>
+</div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -24,6 +28,88 @@ hidden:
   var mount = document.getElementById('about-readme');
   if (!mount) return;
   var src = mount.getAttribute('data-readme-src');
+
+  // "(2016.03 ~ 2022.02)", "(Starting 2027.03)"처럼 연도가 들어간 맨 끝 괄호를 기간으로 본다.
+  var DATE_TAIL = /\s*\(([^()]*\d{4}[^()]*)\)\s*$/;
+  // "제목, 2023 KCC"처럼 마지막 쉼표 뒤를 발표처로 본다.
+  var VENUE_TAIL = /^([\s\S]*\S)\s*,\s*([^,]+?)\s*$/;
+
+  function topItems(list) {
+    return Array.prototype.filter.call(list.children, function (el) { return el.tagName === 'LI'; });
+  }
+
+  // 항목의 제목 줄(<strong>)을 찾는다. loose 목록이면 <p> 안에 들어 있다.
+  function titleOf(li) {
+    var first = li.firstElementChild;
+    if (first && first.tagName === 'P') first = first.firstElementChild;
+    return first && first.tagName === 'STRONG' ? first : null;
+  }
+
+  function lastText(el) {
+    var node = el.lastChild;
+    return node && node.nodeType === 3 ? node : null;
+  }
+
+  // 목록의 항목 제목 끝에 기간이 붙어 있으면, 기간을 떼어 왼쪽 열로 옮긴다.
+  function buildTimeline(list) {
+    var items = topItems(list);
+    // 제목 끝의 텍스트 노드(기간이 들어 있는 것만). 항목 구조를 바꾸기 전에 찾아 둔다.
+    var tails = items.map(function (li) {
+      var title = titleOf(li);
+      var tail = title && lastText(title);
+      return tail && DATE_TAIL.test(tail.nodeValue) ? tail : null;
+    });
+    if (!tails.some(Boolean)) return false;
+
+    list.classList.add('about-timeline');
+    items.forEach(function (li, i) {
+      var body = document.createElement('div');
+      body.className = 'about-item-body';
+      while (li.firstChild) body.appendChild(li.firstChild);
+      li.appendChild(body);
+      li.classList.add('about-item');
+
+      var tail = tails[i];
+      if (!tail) {
+        li.classList.add('about-item-undated');
+        return;
+      }
+      var date = document.createElement('span');
+      date.className = 'about-date';
+      date.textContent = DATE_TAIL.exec(tail.nodeValue)[1].trim();
+      tail.nodeValue = tail.nodeValue.replace(DATE_TAIL, '');
+      li.insertBefore(date, body);
+    });
+    return true;
+  }
+
+  // 논문 목록: 제목과 발표처를 두 줄로 나눈다.
+  function buildPapers(list) {
+    list.classList.add('about-papers');
+    topItems(list).forEach(function (li) {
+      var title = titleOf(li);
+      var tail = title && title.childNodes.length === 1 && lastText(title);
+      var m = tail && VENUE_TAIL.exec(tail.nodeValue);
+      if (!m) return;
+      tail.nodeValue = m[1];
+      var venue = document.createElement('span');
+      venue.className = 'about-venue';
+      venue.textContent = m[2];
+      title.parentNode.insertBefore(venue, title.nextSibling);
+    });
+  }
+
+  function enhance(root) {
+    var section = '';
+    Array.prototype.forEach.call(root.children, function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) {
+        section = el.textContent;
+      } else if (el.tagName === 'UL' || el.tagName === 'OL') {
+        if (!buildTimeline(el) && /paper|publication/i.test(section)) buildPapers(el);
+      }
+    });
+  }
+
   fetch(src, { cache: 'no-cache' })
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -35,6 +121,8 @@ hidden:
       var firstSection = md.indexOf('\n## ');
       var body = firstSection >= 0 ? md.slice(firstSection + 1) : md;
       mount.innerHTML = marked.parse(body);
+      // 정렬은 꾸밈일 뿐이므로, 실패해도 README 본문은 그대로 보이게 둔다.
+      try { enhance(mount); } catch (e) { console.warn('about: layout enhance failed', e); }
     })
     .catch(function (err) {
       mount.innerHTML = '<p><em>Failed to load profile (' + err.message + '). ' +

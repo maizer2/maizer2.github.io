@@ -2,37 +2,37 @@
   "version": 1,
   "entries": {
     "79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
-      "last_emitted_at_ms": 1794910453426,
+      "last_emitted_at_ms": 1794964634151,
       "message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
     },
     "445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
-      "last_emitted_at_ms": 1794910430946,
+      "last_emitted_at_ms": 1794964319455,
       "message": "Verify changes work after editing. Test functionality before marking complete."
     },
     "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
-      "last_emitted_at_ms": 1794910226825,
+      "last_emitted_at_ms": 1794964113527,
       "message": "Read multiple files in parallel when possible for faster analysis."
     },
-    "8b6b743017aa34a8773e2d06031e554b7a911c878b45db60a2095265e3211dbf": {
-      "last_emitted_at_ms": 1794910216343,
-      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.14483 Logic of Inference"
+    "d6bf5f6ab64761caa56b47b32aa564b98b90633dd0ca230bf3e9c2e2abcd185b": {
+      "last_emitted_at_ms": 1794964078612,
+      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.09233 Cross-Layer TopK"
     },
-    "38aac9bd41b7159b27387bd10b42a7e2d0d0c9d9082926d46963fd48b3efef48": {
-      "last_emitted_at_ms": 1794910208821,
-      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.15735 Uncertainty mechanistic"
+    "1c5e8297435218a6f872545c3592bbdd87cd90a727dc3dece7f6a024ed56c96d": {
+      "last_emitted_at_ms": 1794964071886,
+      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.10457 Value-Policy Dissociation"
     },
-    "f9ebd705b4e34b1c73f89aedf40e779d1a7631e347dcf66a49e358f39b0b9114": {
-      "last_emitted_at_ms": 1794910201576,
-      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.18514 Agent failures MI"
+    "1e68e302d97f6769d00c32d86707ee44f6e405e33fa1abe4fa0064847ea275c0": {
+      "last_emitted_at_ms": 1794964066165,
+      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.10974 SWEET"
     },
-    "abb28dc454583efc8b34aa01b718c88c0b65fb6903a9644a5c573492207ba82d": {
-      "last_emitted_at_ms": 1794910195780,
-      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.20371 Pretty Linear Liars"
+    "fbfd2cf7fb4f860a0acd1a74eada581d5b1d8093df4c614a6f4462b3d65866d0": {
+      "last_emitted_at_ms": 1794964060026,
+      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.12206 attention invariant"
     },
-    "ee2a25e1c5d5c917b08ed6064ff465923466468e7e9f8ac50514f19f3fd2cd70": {
-      "last_emitted_at_ms": 1794910189928,
-      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.20441 Abstention Direction"
+    "676ea8b6e67acafa2a5b37d5ca07cdd7732f3cd8b24b2002495d10c6ae0e1049": {
+      "last_emitted_at_ms": 1794964052205,
+      "message": "Spawning agent: fork (inherit) | Task: Post for 2611.15653 Astronomy FM MI"
     }
   },
-  "updated_at": "2026-11-17T10:14:13.426Z"
+  "updated_at": "2026-11-18T01:17:14.151Z"
 }
